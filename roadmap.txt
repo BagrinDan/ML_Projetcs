@@ -1,0 +1,38 @@
+Этап 1 — Фундамент (математика + оптимизация)
+    Linear Regression (normal equation + GD) —
+    Logistic Regression — прямое расширение линейной регрессии + sigmoid
+    Polynomial Regression + Ridge/Lasso/ElasticNet — bias-variance intuition, регуляризация
+
+Этап 2 — Простые классификаторы без градиентов
+    4. KNN — вообще не про обучение весов, просто расстояния — концептуально лёгкий
+    5. Naive Bayes — вероятностный подход, тоже без градиентов
+    6. Decision Tree — information gain/Gini, первый non-linear метод
+
+Этап 3 — Композиции деревьев
+    7. Random Forest — bagging поверх Decision Tree
+    8. AdaBoost — первый бустинг, weak learners
+    9. Gradient Boosting (упрощённый) — residual fitting
+    10. XGBoost/LightGBM/CatBoost — сравнение готовых решений
+
+
+Этап 4 — Unsupervised: clustering (пока без нейросетей)
+    11. K-Means
+    12. Hierarchical Clustering
+    13. DBSCAN
+    14. Gaussian Mixture Models
+
+Этап 5 — Dimensionality reduction (готовит почву для DL)
+    15. PCA — линейная алгебра, SVD
+    16. t-SNE
+    17. UMAP
+
+Этап 6 — Anomaly/Association (не зависят ни от чего выше)
+    18. Isolation Forest
+    19. One-Class SVM
+    20. Apriori/FP-Growth
+
+Этап 7 — SVM (отдельно, после того как знаком с оптимизацией и kernel-идеей из PCA/t-SNE)
+    21. SVM — kernel trick к этому моменту уже не будет с нуля новой концепцией
+
+Этап 8 — Deep Learning (отдельный трек)
+    22. Perceptron → MLP (backprop) → CNN → Autoencoder → (дальше RNN/Transformer из твоего DL-списка)

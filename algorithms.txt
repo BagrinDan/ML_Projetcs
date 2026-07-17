@@ -1,0 +1,49 @@
+Supervised Learning
+    Regression
+
+        Linear Regression — предсказание цены недвижимости с нуля (без	 sklearn), реализовать через нормальное уравнение и через gradient descent, сравнить
+        Polynomial Regression — оверфиттинг на маленьком датасете, визуализировать bias-variance tradeoff при разной степени полинома
+        Ridge/Lasso/ElasticNet — тот же датасет недвижимости, показать как регуляризация зануляет/уменьшает веса, сделать regularization path
+
+    Classification
+
+        Logistic Regression — бинарная классификация (spam/not spam) с нуля, реализовать sigmoid + cross-entropy loss + gradient descent вручную
+        KNN — классификация рукописных цифр (MNIST-lite), поэкспериментировать с метриками расстояния и весами по расстоянию
+        Naive Bayes — классификатор новостных статей по темам, реализовать Multinomial NB руками для text classification
+        Decision Tree — реализовать с нуля построение дерева через information gain/Gini, визуализировать splits
+        SVM — классификация с разными kernels (linear, RBF), визуализировать decision boundary и support vectors на 2D-данных
+        Random Forest — сравнить с одиночным деревом на overfitting, посчитать feature importance руками через permutation importance
+
+    Ensemble / Boosting
+
+        AdaBoost — реализовать с нуля на простых weak learners (stumps), визуализировать как меняются веса примеров по итерациям
+        Gradient Boosting — реализовать упрощённый GBM с нуля (residual fitting), потом сравнить с XGBoost/LightGBM на Kaggle-датасете
+        XGBoost/LightGBM/CatBoost — сравнительный проект: один и тот же датасет (например, твой ETL-датасет), три библиотеки, сравнить скорость/качество/интерпретируемость
+
+    Neural Networks (как отдельная supervised-ветка)
+
+        Perceptron — с нуля на numpy, показать где он ломается (XOR)
+        MLP — с нуля backprop на numpy (без autograd), потом то же на PyTorch
+        CNN — классификатор изображений (Fashion-MNIST), визуализировать feature maps по слоям
+
+
+Unsupervised Learning   
+    Clustering
+
+        K-Means — сегментация клиентов (RFM-анализ), реализовать алгоритм с нуля + elbow method + silhouette score
+        Hierarchical Clustering — построить дендрограмму на текстовых embeddings, сравнить linkage-методы (single/complete/ward)
+        DBSCAN — кластеризация геоданных (например, точки такси/событий), показать где K-Means проваливается на нестандартной форме кластеров
+        Gaussian Mixture Models — soft clustering того же датасета, сравнить с K-Means на overlapping clusters
+
+    Dimensionality Reduction
+
+        PCA — с нуля через SVD/eigen-decomposition, сжатие изображений лиц, визуализация explained variance
+        t-SNE — визуализация embeddings (например, эмбеддингов из твоего RAG-проекта для Amadeus) в 2D
+        UMAP — то же самое, сравнить с t-SNE по скорости и сохранению глобальной структуры
+        [-- DL --]Autoencoder — на PyTorch, сжатие + denoising изображений, сравнить latent space с PCA
+
+    Association / Anomaly
+
+        Apriori / FP-Growth — market basket analysis (association rules) на датасете покупок
+        Isolation Forest — anomaly detection на логах/транзакциях
+        One-Class SVM — детекция аномалий, сравнить с Isolation Forest
