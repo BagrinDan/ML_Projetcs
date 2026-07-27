@@ -36,3 +36,56 @@
 
 Этап 8 — Deep Learning (отдельный трек)
     22. Perceptron → MLP (backprop) → CNN → Autoencoder → (дальше RNN/Transformer из твоего DL-списка)
+
+
+
+
+
+
+
+
+------------------------
+
+Python
+NumPy
+Pandas
+Matplotlib
+
+Linear Regression
+Logistic Regression
+Regularization
+
+Decision Tree
+Random Forest
+Gradient Boosting
+XGBoost
+
+K-Means
+DBSCAN
+
+PCA
+
+Neural Networks
+Backpropagation
+
+PyTorch
+
+
+---------------
+
+Naive Bayes
+KNN
+SVM
+Isolation Forest
+Autoencoder
+CNN
+Transformers basics
+
+----------------
+
+GMM
+t-SNE математика
+UMAP математика
+Apriori
+FP-Growth
+RNN/LSTM
