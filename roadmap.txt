@@ -53,289 +53,220 @@
 
 # 1. Supervised Learning
 
-Обучение с учителем.
+    # 1.1 Regression
 
-Есть:
-- X — признаки (features)
-- y — правильный ответ (target)
+        ## Linear Regression
 
-Модель учится находить зависимость:
+        Базовый алгоритм регрессии.
+        Формула:
 
-X → y
+        y = wx + b
 
+        Изучить:
 
----
+        - MSE Loss
+        - Gradient Descent
+        - Normal Equation
+        - Learning Rate
+        - Feature Scaling
 
-# 1.1 Regression
 
-Задача:
-Предсказание числового значения.
+        ## Polynomial Regression
 
-Примеры:
-- цена квартиры
-- продажи
-- температура
+        Расширение Linear Regression.
+        Добавляет нелинейные признаки:
 
+        x → x² → x³
 
-## Linear Regression
+        Изучить:
+        - nonlinear relationship
+        - overfitting
 
-Базовый алгоритм регрессии.
 
-Формула:
+        ## Ridge Regression
 
-y = wx + b
+        Linear Regression + L2 regularization.
 
-Изучить:
+        Идея:
+        ошибка + штраф за большие веса
 
-- MSE Loss
-- Gradient Descent
-- Normal Equation
-- Learning Rate
-- Feature Scaling
+        Используется для:
+        - уменьшения overfitting
+        - стабильности модели
 
 
----
+        ## Lasso Regression
 
-## Polynomial Regression
+        Linear Regression + L1 regularization.
 
-Расширение Linear Regression.
+        Особенность:
 
-Добавляет нелинейные признаки:
+        может занулять веса признаков.
 
-x → x² → x³
 
+        Используется для:
 
-Изучить:
+        - feature selection
 
-- nonlinear relationship
-- overfitting
 
+        ---
 
----
+        ## ElasticNet
 
-## Ridge Regression
+        Комбинация:
 
-Linear Regression + L2 regularization.
+        L1 + L2 regularization
 
-Идея:
 
-ошибка + штраф за большие веса
+    # 1.2 Classification
 
+        ## Logistic Regression
 
-Используется для:
+        Базовый алгоритм классификации.
+        Использует:
 
-- уменьшения overfitting
-- стабильности модели
+        - sigmoid function
+        - probability
+        - decision boundary
+        - cross entropy
 
 
----
+        ## K-Nearest Neighbors (KNN)
 
-## Lasso Regression
+        Алгоритм на основе расстояния.
 
-Linear Regression + L1 regularization.
+        Идея:
 
-Особенность:
+        похожие объекты находятся рядом.
 
-может занулять веса признаков.
 
+        Изучить:
 
-Используется для:
+        - distance metrics
+        - scaling
+        - curse of dimensionality
 
-- feature selection
 
+        ## Naive Bayes
 
----
+        Вероятностный классификатор.
 
-## ElasticNet
 
-Комбинация:
+        Основы:
 
-L1 + L2 regularization
+        - Bayes theorem
+        - prior probability
+        - likelihood
+        - posterior probability
 
 
----
+        Хорош для:
 
-# 1.2 Classification
+        - NLP
+        - spam filtering
 
-Задача:
 
-Предсказать класс.
+        ## Decision Tree
 
+        Дерево решений.
 
-Примеры:
 
-spam / not spam
+        Основы:
 
-болен / здоров
+        - Gini impurity
+        - Entropy
+        - Information Gain
+        - Tree depth
+        - Pruning
 
-купит / не купит
 
+        Пример:
 
----
+        Возраст > 30?
 
-## Logistic Regression
+        Да → покупает
 
-Базовый алгоритм классификации.
+        Нет → не покупает
 
 
-Использует:
+        ---
 
-- sigmoid function
-- probability
-- decision boundary
-- cross entropy
+        ## Random Forest
 
+        Ансамбль Decision Trees.
 
----
 
-## K-Nearest Neighbors (KNN)
+        Использует:
 
-Алгоритм на основе расстояния.
+        - Bagging
+        - Bootstrap sampling
+        - Feature randomness
 
 
-Идея:
+        ## AdaBoost
 
-похожие объекты находятся рядом.
+        Boosting алгоритм.
 
+        Идея:
+        Weak learners → сильная модель
 
-Изучить:
 
-- distance metrics
-- scaling
-- curse of dimensionality
+        ## Gradient Boosting
 
+        Последовательное обучение моделей.
 
----
+        Идея:
 
-## Naive Bayes
+        Model 1
 
-Вероятностный классификатор.
+        ↓
 
+        ошибки
 
-Основы:
+        ↓
 
-- Bayes theorem
-- prior probability
-- likelihood
-- posterior probability
+        Model 2 исправляет ошибки
 
+        ↓
 
-Хорош для:
+        Model 3 исправляет остаток
 
-- NLP
-- spam filtering
 
+        ---
 
----
+        ## XGBoost
 
-## Decision Tree
+        Оптимизированный Gradient Boosting.
 
-Дерево решений.
 
+        Используется:
 
-Основы:
+        - соревнования Kaggle
+        - tabular data
 
-- Gini impurity
-- Entropy
-- Information Gain
-- Tree depth
-- Pruning
 
+        ---
 
-Пример:
+        ## LightGBM
 
-Возраст > 30?
+        Быстрый Gradient Boosting.
 
-Да → покупает
 
-Нет → не покупает
+        Хорош для:
 
+        - больших датасетов
 
----
 
-## Random Forest
+        ---
 
-Ансамбль Decision Trees.
+        ## CatBoost
 
+        Boosting алгоритм.
 
-Использует:
 
-- Bagging
-- Bootstrap sampling
-- Feature randomness
+        Особенность:
 
-
----
-
-## AdaBoost
-
-Boosting алгоритм.
-
-
-Идея:
-
-Weak learners → сильная модель
-
-
----
-
-## Gradient Boosting
-
-Последовательное обучение моделей.
-
-
-Идея:
-
-Model 1
-
-↓
-
-ошибки
-
-↓
-
-Model 2 исправляет ошибки
-
-↓
-
-Model 3 исправляет остаток
-
-
----
-
-## XGBoost
-
-Оптимизированный Gradient Boosting.
-
-
-Используется:
-
-- соревнования Kaggle
-- tabular data
-
-
----
-
-## LightGBM
-
-Быстрый Gradient Boosting.
-
-
-Хорош для:
-
-- больших датасетов
-
-
----
-
-## CatBoost
-
-Boosting алгоритм.
-
-
-Особенность:
-
-хорошо работает с категориальными признаками.
+        хорошо работает с категориальными признаками.
 
 
 ---
@@ -343,216 +274,196 @@ Boosting алгоритм.
 # Tier A — Should Know
 
 
-# 2. Unsupervised Learning
+    # 2. Unsupervised Learning
 
-Нет правильных ответов.
+        # 2.1 Clustering
 
-Модель ищет структуру данных.
+            ## K-Means
 
+                Разделяет данные на K групп.
 
----
 
-# 2.1 Clustering
+                Основы:
 
+                - centroid
+                - distance
+                - inertia
+                - elbow method
 
-## K-Means
 
-Разделяет данные на K групп.
+            ## Hierarchical Clustering
 
+            Создает дерево кластеров.
 
-Основы:
+            Основы:
 
-- centroid
-- distance
-- inertia
-- elbow method
+            - dendrogram
+            - agglomerative clustering
 
 
----
+            ## DBSCAN
 
-## Hierarchical Clustering
+            Кластеризация через плотность.
 
-Создает дерево кластеров.
+            Плюсы:
 
+            - не нужно заранее задавать число кластеров
+            - ищет выбросы
 
-Основы:
 
-- dendrogram
-- agglomerative clustering
+            ## Gaussian Mixture Model (GMM)
 
+            Представляет данные как смесь распределений.
 
----
 
-## DBSCAN
+            Основы:
 
-Кластеризация через плотность.
+            - Gaussian distribution
+            - Expectation Maximization
 
 
-Плюсы:
+            # 3. Dimensionality Reduction
 
-- не нужно заранее задавать число кластеров
-- ищет выбросы
 
+            Уменьшение количества признаков.
 
----
 
-## Gaussian Mixture Model (GMM)
+            Пример:
 
-Представляет данные как смесь распределений.
+            1000 features
 
+            ↓
 
-Основы:
+            50 features
 
-- Gaussian distribution
-- Expectation Maximization
 
+            ---
 
----
+            ## PCA
 
-# 3. Dimensionality Reduction
+            Principal Component Analysis.
 
 
-Уменьшение количества признаков.
+            Основы:
 
+            - covariance matrix
+            - eigenvectors
+            - SVD
 
-Пример:
 
-1000 features
+            Используется:
 
-↓
+            - compression
+            - visualization
+            - preprocessing
 
-50 features
 
+            ---
 
----
+            ## t-SNE
 
-## PCA
+            Алгоритм визуализации.
 
-Principal Component Analysis.
 
+            Используется:
 
-Основы:
+            - embeddings visualization
 
-- covariance matrix
-- eigenvectors
-- SVD
 
+            ---
 
-Используется:
+            ## UMAP
 
-- compression
-- visualization
-- preprocessing
+            Современная альтернатива t-SNE.
 
 
----
+            Плюсы:
 
-## t-SNE
+            - быстрее
+            - лучше сохраняет структуру
 
-Алгоритм визуализации.
 
+            ---
 
-Используется:
+            # 4. Anomaly Detection
 
-- embeddings visualization
 
+            Поиск необычных объектов.
 
----
 
-## UMAP
+            Применение:
 
-Современная альтернатива t-SNE.
+            - fraud detection
+            - cybersecurity
+            - monitoring
 
 
-Плюсы:
+            ---
 
-- быстрее
-- лучше сохраняет структуру
+            ## Isolation Forest
 
+            Идея:
 
----
+            аномалии проще изолировать.
 
-# 4. Anomaly Detection
 
+            ---
 
-Поиск необычных объектов.
+            ## One-Class SVM
 
+            Обучается на нормальных данных.
 
-Применение:
 
-- fraud detection
-- cybersecurity
-- monitoring
+            Все сильно отличающиеся объекты:
 
+            → anomaly
 
----
 
-## Isolation Forest
+            ---
 
-Идея:
+            # 5. Association Rule Learning
 
-аномалии проще изолировать.
 
+            Поиск зависимостей между объектами.
 
----
 
-## One-Class SVM
+            Пример:
 
-Обучается на нормальных данных.
+            Хлеб + масло
 
+            ↓
 
-Все сильно отличающиеся объекты:
+            часто покупают молоко
 
-→ anomaly
 
+            ---
 
----
+            ## Apriori
 
-# 5. Association Rule Learning
+            Поиск частых наборов.
 
 
-Поиск зависимостей между объектами.
+            ---
 
+            ## FP-Growth
 
-Пример:
+            Улучшенный Apriori.
 
-Хлеб + масло
 
-↓
+            ---
 
-часто покупают молоко
+        # 6. Support Vector Machines
 
+            ## SVM
 
----
+                Классификация через гиперплоскость.
 
-## Apriori
 
-Поиск частых наборов.
+                Основы:
 
-
----
-
-## FP-Growth
-
-Улучшенный Apriori.
-
-
----
-
-# 6. Support Vector Machines
-
-
-## SVM
-
-
-Классификация через гиперплоскость.
-
-
-Основы:
-
-- margin
-- support vectors
-- kernel trick
+                - margin
+                - support vectors
+                - kernel trick
 
 
 ---

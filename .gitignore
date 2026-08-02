@@ -1,2 +1,8 @@
 .venv
 datasets/*
+/supervised/regression/LinearRegression/fast_api/__pycache__
+**__pycache__**
+/supervised/regression/LinearRegression/__pycache__/**
+
+../saved_model/**
+/supervised/regression/LinearRegression/saved_model/**
