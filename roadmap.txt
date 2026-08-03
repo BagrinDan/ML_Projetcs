@@ -36,3 +36,673 @@
 
 Этап 8 — Deep Learning (отдельный трек)
     22. Perceptron → MLP (backprop) → CNN → Autoencoder → (дальше RNN/Transformer из твоего DL-списка)
+
+
+
+
+
+
+
+
+------------------------
+# Machine Learning Algorithms Roadmap (Junior AI/ML Engineer)
+
+---
+
+# Tier S — Must Know
+
+# 1. Supervised Learning
+
+    # 1.1 Regression
+
+        ## Linear Regression
+
+        Базовый алгоритм регрессии.
+        Формула:
+
+        y = wx + b
+
+        Изучить:
+
+        - MSE Loss
+        - Gradient Descent
+        - Normal Equation
+        - Learning Rate
+        - Feature Scaling
+
+
+        ## Polynomial Regression
+
+        Расширение Linear Regression.
+        Добавляет нелинейные признаки:
+
+        x → x² → x³
+
+        Изучить:
+        - nonlinear relationship
+        - overfitting
+
+
+        ## Ridge Regression
+
+        Linear Regression + L2 regularization.
+
+        Идея:
+        ошибка + штраф за большие веса
+
+        Используется для:
+        - уменьшения overfitting
+        - стабильности модели
+
+
+        ## Lasso Regression
+
+        Linear Regression + L1 regularization.
+
+        Особенность:
+
+        может занулять веса признаков.
+
+
+        Используется для:
+
+        - feature selection
+
+
+        ---
+
+        ## ElasticNet
+
+        Комбинация:
+
+        L1 + L2 regularization
+
+
+    # 1.2 Classification
+
+        ## Logistic Regression
+
+        Базовый алгоритм классификации.
+        Использует:
+
+        - sigmoid function
+        - probability
+        - decision boundary
+        - cross entropy
+
+
+        ## K-Nearest Neighbors (KNN)
+
+        Алгоритм на основе расстояния.
+
+        Идея:
+
+        похожие объекты находятся рядом.
+
+
+        Изучить:
+
+        - distance metrics
+        - scaling
+        - curse of dimensionality
+
+
+        ## Naive Bayes
+
+        Вероятностный классификатор.
+
+
+        Основы:
+
+        - Bayes theorem
+        - prior probability
+        - likelihood
+        - posterior probability
+
+
+        Хорош для:
+
+        - NLP
+        - spam filtering
+
+
+        ## Decision Tree
+
+        Дерево решений.
+
+
+        Основы:
+
+        - Gini impurity
+        - Entropy
+        - Information Gain
+        - Tree depth
+        - Pruning
+
+
+        Пример:
+
+        Возраст > 30?
+
+        Да → покупает
+
+        Нет → не покупает
+
+
+        ---
+
+        ## Random Forest
+
+        Ансамбль Decision Trees.
+
+
+        Использует:
+
+        - Bagging
+        - Bootstrap sampling
+        - Feature randomness
+
+
+        ## AdaBoost
+
+        Boosting алгоритм.
+
+        Идея:
+        Weak learners → сильная модель
+
+
+        ## Gradient Boosting
+
+        Последовательное обучение моделей.
+
+        Идея:
+
+        Model 1
+
+        ↓
+
+        ошибки
+
+        ↓
+
+        Model 2 исправляет ошибки
+
+        ↓
+
+        Model 3 исправляет остаток
+
+
+        ---
+
+        ## XGBoost
+
+        Оптимизированный Gradient Boosting.
+
+
+        Используется:
+
+        - соревнования Kaggle
+        - tabular data
+
+
+        ---
+
+        ## LightGBM
+
+        Быстрый Gradient Boosting.
+
+
+        Хорош для:
+
+        - больших датасетов
+
+
+        ---
+
+        ## CatBoost
+
+        Boosting алгоритм.
+
+
+        Особенность:
+
+        хорошо работает с категориальными признаками.
+
+
+---
+
+# Tier A — Should Know
+
+
+    # 2. Unsupervised Learning
+
+        # 2.1 Clustering
+
+            ## K-Means
+
+                Разделяет данные на K групп.
+
+
+                Основы:
+
+                - centroid
+                - distance
+                - inertia
+                - elbow method
+
+
+            ## Hierarchical Clustering
+
+            Создает дерево кластеров.
+
+            Основы:
+
+            - dendrogram
+            - agglomerative clustering
+
+
+            ## DBSCAN
+
+            Кластеризация через плотность.
+
+            Плюсы:
+
+            - не нужно заранее задавать число кластеров
+            - ищет выбросы
+
+
+            ## Gaussian Mixture Model (GMM)
+
+            Представляет данные как смесь распределений.
+
+
+            Основы:
+
+            - Gaussian distribution
+            - Expectation Maximization
+
+
+            # 3. Dimensionality Reduction
+
+
+            Уменьшение количества признаков.
+
+
+            Пример:
+
+            1000 features
+
+            ↓
+
+            50 features
+
+
+            ---
+
+            ## PCA
+
+            Principal Component Analysis.
+
+
+            Основы:
+
+            - covariance matrix
+            - eigenvectors
+            - SVD
+
+
+            Используется:
+
+            - compression
+            - visualization
+            - preprocessing
+
+
+            ---
+
+            ## t-SNE
+
+            Алгоритм визуализации.
+
+
+            Используется:
+
+            - embeddings visualization
+
+
+            ---
+
+            ## UMAP
+
+            Современная альтернатива t-SNE.
+
+
+            Плюсы:
+
+            - быстрее
+            - лучше сохраняет структуру
+
+
+            ---
+
+            # 4. Anomaly Detection
+
+
+            Поиск необычных объектов.
+
+
+            Применение:
+
+            - fraud detection
+            - cybersecurity
+            - monitoring
+
+
+            ---
+
+            ## Isolation Forest
+
+            Идея:
+
+            аномалии проще изолировать.
+
+
+            ---
+
+            ## One-Class SVM
+
+            Обучается на нормальных данных.
+
+
+            Все сильно отличающиеся объекты:
+
+            → anomaly
+
+
+            ---
+
+            # 5. Association Rule Learning
+
+
+            Поиск зависимостей между объектами.
+
+
+            Пример:
+
+            Хлеб + масло
+
+            ↓
+
+            часто покупают молоко
+
+
+            ---
+
+            ## Apriori
+
+            Поиск частых наборов.
+
+
+            ---
+
+            ## FP-Growth
+
+            Улучшенный Apriori.
+
+
+            ---
+
+        # 6. Support Vector Machines
+
+            ## SVM
+
+                Классификация через гиперплоскость.
+
+
+                Основы:
+
+                - margin
+                - support vectors
+                - kernel trick
+
+
+---
+
+# Tier S — Deep Learning
+
+
+# 7. Neural Networks
+
+
+---
+
+## Perceptron
+
+Простейший искусственный нейрон.
+
+
+---
+
+## MLP
+
+Multi Layer Perceptron.
+
+
+Полносвязная сеть.
+
+
+Изучить:
+
+- layers
+- activation functions
+- backpropagation
+- optimizer
+- epochs
+- batch size
+
+
+---
+
+## CNN
+
+Convolutional Neural Network.
+
+
+Используется:
+
+- images
+- computer vision
+
+
+Основы:
+
+- convolution
+- pooling
+- feature maps
+
+
+---
+
+## Autoencoder
+
+
+Архитектура:
+
+Input
+
+↓
+
+Encoder
+
+↓
+
+Latent Space
+
+↓
+
+Decoder
+
+↓
+
+Output
+
+
+Используется:
+
+- compression
+- anomaly detection
+- embeddings
+
+
+---
+
+## RNN / LSTM
+
+
+Для последовательностей:
+
+
+- text
+- time series
+- audio
+
+
+---
+
+## Transformer
+
+
+Главная современная архитектура.
+
+
+Используется:
+
+- GPT
+- BERT
+- LLM
+
+
+Основы:
+
+- Attention
+- Self-Attention
+- Tokenization
+- Embeddings
+- Positional Encoding
+
+
+---
+
+# Complete Structure
+
+
+Machine Learning
+
+|
+
+├── Supervised Learning
+
+│
+
+├── Regression
+
+│   ├── Linear Regression
+
+│   ├── Polynomial Regression
+
+│   ├── Ridge
+
+│   ├── Lasso
+
+│   └── ElasticNet
+
+│
+
+└── Classification
+
+    ├── Logistic Regression
+
+    ├── KNN
+
+    ├── Naive Bayes
+
+    ├── Decision Tree
+
+    ├── Random Forest
+
+    ├── AdaBoost
+
+    ├── Gradient Boosting
+
+    ├── XGBoost
+
+    ├── LightGBM
+
+    └── CatBoost
+
+
+|
+
+├── Unsupervised Learning
+
+│
+
+├── Clustering
+
+│   ├── K-Means
+
+│   ├── Hierarchical Clustering
+
+│   ├── DBSCAN
+
+│   └── GMM
+
+│
+
+└── Dimensionality Reduction
+
+    ├── PCA
+
+    ├── t-SNE
+
+    └── UMAP
+
+
+|
+
+├── Anomaly Detection
+
+│   ├── Isolation Forest
+
+│   └── One-Class SVM
+
+
+|
+
+├── Association Rules
+
+│   ├── Apriori
+
+│   └── FP-Growth
+
+
+|
+
+├── SVM
+
+
+|
+
+└── Deep Learning
+
+    ├── Perceptron
+
+    ├── MLP
+
+    ├── CNN
+
+    ├── Autoencoder
+
+    ├── RNN/LSTM
+
+    └── Transformer
